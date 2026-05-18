@@ -1,0 +1,136 @@
+{
+  "dashboard": {
+    "title": "TCMbookAgent 中医古籍智能系统监控",
+    "tags": ["tcm", "rag", "llm"],
+    "timezone": "Asia/Shanghai",
+    "schemaVersion": 36,
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "系统概览",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 24, "x": 0, "y": 0},
+        "targets": [
+          {
+            "expr": "tcm_books_indexed",
+            "legendFormat": "索引书籍数"
+          },
+          {
+            "expr": "tcm_chunks_indexed", 
+            "legendFormat": "索引文档块数"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "QPS (每秒查询数)",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+        "targets": [
+          {
+            "expr": "rate(tcm_http_requests_total[1m])",
+            "legendFormat": "{{method}} {{endpoint}}"
+          }
+        ],
+        "yAxes": [
+          {"label": "请求数/秒", "min": 0}
+        ]
+      },
+      {
+        "id": 3,
+        "title": "请求延迟分布",
+        "type": "graph", 
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.50, rate(tcm_http_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "P50"
+          },
+          {
+            "expr": "histogram_quantile(0.95, rate(tcm_http_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "P95"
+          },
+          {
+            "expr": "histogram_quantile(0.99, rate(tcm_http_request_duration_seconds_bucket[5m]))",
+            "legendFormat": "P99"
+          }
+        ],
+        "yAxes": [
+          {"label": "延迟 (秒)", "min": 0}
+        ]
+      },
+      {
+        "id": 4,
+        "title": "错误率",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+        "targets": [
+          {
+            "expr": "rate(tcm_http_requests_total{status_code!~\"2..\"}[5m]) / rate(tcm_http_requests_total[5m])",
+            "legendFormat": "错误率"
+          }
+        ],
+        "yAxes": [
+          {"label": "错误率", "min": 0, "max": 1}
+        ]
+      },
+      {
+        "id": 5,
+        "title": "RAG 检索性能",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(tcm_rag_retrieve_duration_seconds_bucket[5m]))",
+            "legendFormat": "检索延迟 P95"
+          },
+          {
+            "expr": "rate(tcm_rag_retrieve_total[1m])",
+            "legendFormat": "检索QPS"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Agent 工作流执行时间",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20},
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(tcm_agent_workflow_duration_seconds_bucket[5m]))",
+            "legendFormat": "{{intent}} - P95"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "缓存命中率",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 12, "x": 12, "y": 20},
+        "targets": [
+          {
+            "expr": "tcm_cache_hit_rate",
+            "legendFormat": "{{cache_type}}"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "系统资源使用",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 28},
+        "targets": [
+          {
+            "expr": "tcm_system_cpu_percent",
+            "legendFormat": "CPU使用率"
+          },
+          {
+            "expr": "tcm_system_memory_mb / 1024",
+            "legendFormat": "内存使用 (GB)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+<!-- /Users/hxy/TCM/TCMbookAgent/frontend/templates/choose_system.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医智能系统选择</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5dc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+        }
+        h1 {
+            color: #8B4513;
+            margin-bottom: 30px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .option-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        .patient-btn {
+            background-color: #4CAF50;
+        }
+        .doctor-btn {
+            background-color: #2196F3;
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .description {
+            margin-top: 20px;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 中医智能系统</h1>
+        <p>请选择您的使用场景：</p>
+        <div class="options">
+            <button class="option-btn patient-btn" onclick="window.location.href='http://localhost:8070'">
+                👤 作为病人咨询身体问题
+            </button>
+            <button class="option-btn doctor-btn" onclick="window.location.href='http://localhost:8086/tcm'">
+                📚 作为医生学习古籍分析
+            </button>
+        </div>
+        <div class="description">
+            <p><strong>病人模式</strong>：通过中医四诊系统咨询身体问题，获取健康建议</p>
+            <p><strong>医生模式</strong>：通过古籍分析系统学习中医经典，深入了解中医理论</p>
+        </div>
+    </div>
+</body>
+</html>

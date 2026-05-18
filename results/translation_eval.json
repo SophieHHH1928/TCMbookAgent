@@ -1,0 +1,223 @@
+{
+  "qwen-turbo": {
+    "results": [
+      {
+        "test_id": 1,
+        "model": "qwen-turbo",
+        "success": true,
+        "translation": "太阳病的症状是脉象浮，头痛、项部强直疼痛，并伴有恶寒。",
+        "time": 0.92,
+        "tokens": 179,
+        "keyword_preservation": {
+          "preserved": [
+            "太阳病",
+            "恶寒"
+          ],
+          "missing": [
+            "脉浮",
+            "头项"
+          ],
+          "preservation_rate": 0.5
+        }
+      },
+      {
+        "test_id": 2,
+        "model": "qwen-turbo",
+        "success": true,
+        "translation": "四君子汤：人参、白术、茯苓、甘草，治疗脾胃虚弱。",
+        "time": 0.62,
+        "tokens": 181,
+        "keyword_preservation": {
+          "preserved": [
+            "四君子汤",
+            "人参",
+            "白术",
+            "茯苓",
+            "甘草",
+            "脾胃"
+          ],
+          "missing": [],
+          "preservation_rate": 1.0
+        }
+      },
+      {
+        "test_id": 3,
+        "model": "qwen-turbo",
+        "success": true,
+        "translation": "脉浮的，疾病在体表；脉沉的，疾病在体内。",
+        "time": 0.75,
+        "tokens": 178,
+        "keyword_preservation": {
+          "preserved": [
+            "脉浮",
+            "表",
+            "脉沉"
+          ],
+          "missing": [
+            "里"
+          ],
+          "preservation_rate": 0.75
+        }
+      },
+      {
+        "test_id": 4,
+        "model": "qwen-turbo",
+        "success": true,
+        "translation": "风寒侵入体表，阻塞腠理，卫气不能外泄发散，所以发热而怕冷。",
+        "time": 0.86,
+        "tokens": 193,
+        "keyword_preservation": {
+          "preserved": [
+            "风寒",
+            "腠理",
+            "卫气",
+            "发热"
+          ],
+          "missing": [
+            "皮毛",
+            "恶寒"
+          ],
+          "preservation_rate": 0.6666666666666666
+        }
+      },
+      {
+        "test_id": 5,
+        "model": "qwen-turbo",
+        "success": true,
+        "translation": "十二经脉和三百六十五络脉，它们的气血都上行到面部并流注于孔窍。",
+        "time": 0.79,
+        "tokens": 189,
+        "keyword_preservation": {
+          "preserved": [
+            "十二经脉",
+            "面"
+          ],
+          "missing": [
+            "血气",
+            "空窍"
+          ],
+          "preservation_rate": 0.5
+        }
+      }
+    ],
+    "stats": {
+      "success_count": 5,
+      "total_count": 5,
+      "avg_time": 0.79,
+      "avg_tokens": 184.0,
+      "avg_keyword_rate": 0.683,
+      "total_tokens": 920,
+      "estimated_cost": 0.000276
+    }
+  },
+  "qwen-max": {
+    "results": [
+      {
+        "test_id": 1,
+        "model": "qwen-max",
+        "success": true,
+        "translation": "太阳病的表现是脉象浮，头部和颈部僵硬疼痛，并且怕冷。",
+        "time": 2.3,
+        "tokens": 174,
+        "keyword_preservation": {
+          "preserved": [
+            "太阳病"
+          ],
+          "missing": [
+            "脉浮",
+            "头项",
+            "恶寒"
+          ],
+          "preservation_rate": 0.25
+        }
+      },
+      {
+        "test_id": 2,
+        "model": "qwen-max",
+        "success": true,
+        "translation": "四君子汤：人参、白术、茯苓、甘草，治疗脾胃虚弱。",
+        "time": 1.88,
+        "tokens": 177,
+        "keyword_preservation": {
+          "preserved": [
+            "四君子汤",
+            "人参",
+            "白术",
+            "茯苓",
+            "甘草",
+            "脾胃"
+          ],
+          "missing": [],
+          "preservation_rate": 1.0
+        }
+      },
+      {
+        "test_id": 3,
+        "model": "qwen-max",
+        "success": true,
+        "translation": "脉象浮的，病在表；脉象沉的，病在里。",
+        "time": 1.33,
+        "tokens": 175,
+        "keyword_preservation": {
+          "preserved": [
+            "表",
+            "里"
+          ],
+          "missing": [
+            "脉浮",
+            "脉沉"
+          ],
+          "preservation_rate": 0.5
+        }
+      },
+      {
+        "test_id": 4,
+        "model": "qwen-max",
+        "success": true,
+        "translation": "风寒侵袭皮毛，导致腠理闭塞，卫气不能正常宣泄，因此出现发热并伴有恶寒的症状。",
+        "time": 3.17,
+        "tokens": 192,
+        "keyword_preservation": {
+          "preserved": [
+            "风寒",
+            "皮毛",
+            "腠理",
+            "卫气",
+            "发热",
+            "恶寒"
+          ],
+          "missing": [],
+          "preservation_rate": 1.0
+        }
+      },
+      {
+        "test_id": 5,
+        "model": "qwen-max",
+        "success": true,
+        "translation": "十二经脉和三百六十五条络脉，它们的气血都上行到面部并进入各个孔窍。",
+        "time": 2.23,
+        "tokens": 184,
+        "keyword_preservation": {
+          "preserved": [
+            "十二经脉",
+            "面"
+          ],
+          "missing": [
+            "血气",
+            "空窍"
+          ],
+          "preservation_rate": 0.5
+        }
+      }
+    ],
+    "stats": {
+      "success_count": 5,
+      "total_count": 5,
+      "avg_time": 2.18,
+      "avg_tokens": 180.0,
+      "avg_keyword_rate": 0.65,
+      "total_tokens": 902,
+      "estimated_cost": 0.001804
+    }
+  }
+}

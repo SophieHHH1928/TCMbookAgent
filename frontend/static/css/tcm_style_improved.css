@@ -1,0 +1,514 @@
+/* TCM 古籍智能解读系统 - 改进版样式 */
+
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 古风配色 */
+    --paper-bg: #f5efe3;
+    --text-primary: #5c3a21;
+    --text-secondary: #8b6f47;
+    --border-color: #8b5a2b;
+    --accent-color: #d2b48c;
+    --success-color: #6b8e23;
+    --error-color: #cd5c5c;
+    --warning-color: #daa520;
+
+    /* 阴影 */
+    --shadow-sm: 0 2px 8px rgba(92, 58, 33, 0.1);
+    --shadow-md: 0 4px 16px rgba(92, 58, 33, 0.15);
+    --shadow-lg: 0 8px 24px rgba(92, 58, 33, 0.2);
+}
+
+body {
+    font-family: 'Noto Serif SC', serif;
+    background-color: var(--paper-bg);
+    background-image:
+        linear-gradient(rgba(245, 239, 227, 0.9), rgba(245, 239, 227, 0.9)),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238b5a2b' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 页面标题 */
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, rgba(139, 90, 43, 0.1), rgba(210, 180, 140, 0.1));
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--border-color);
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.status-badge.online {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-badge.offline {
+    background-color: var(--error-color);
+    color: white;
+}
+
+/* 主容器 */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 查询区域 */
+.query-section {
+    background: white;
+    padding: 30px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background-color: #fff8e7;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--border-color);
+    box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.1);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--border-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-family: 'Noto Serif SC', serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background-color: #6d4520;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 示例问题 */
+.example-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.example-questions .label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.example-btn {
+    padding: 6px 12px;
+    background-color: #fff8e7;
+    border: 1px solid var(--accent-color);
+    border-radius: 16px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.example-btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* 结果区域 */
+.result-section {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 错误提示 */
+.error-box {
+    background-color: #fff5f5;
+    border: 2px solid var(--error-color);
+    border-radius: 8px;
+    padding: 15px 20px;
+    color: var(--error-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* 信息徽章 */
+.info-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #fff8e7;
+    border: 1px solid var(--accent-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* 警告框 */
+.warning-box {
+    background-color: #fffbf0;
+    border: 2px solid var(--warning-color);
+    border-left-width: 6px;
+    border-radius: 8px;
+    padding: 15px 20px;
+    color: #8b6914;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 区块容器 */
+.section-box {
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: var(--border-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title.clickable {
+    cursor: pointer;
+    user-select: none;
+    justify-content: space-between;
+}
+
+.section-title.clickable:hover {
+    color: #6d4520;
+}
+
+/* 古籍条目 */
+.book-item {
+    background-color: #fff8e7;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.book-item:last-child {
+    margin-bottom: 0;
+}
+
+.book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--accent-color);
+}
+
+.book-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--border-color);
+}
+
+.book-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.original-text,
+.translated-text {
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.original-text {
+    background-color: rgba(139, 90, 43, 0.05);
+}
+
+.translated-text {
+    background-color: rgba(107, 142, 35, 0.05);
+}
+
+.original-text label,
+.translated-text label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.original-text p,
+.translated-text p {
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+/* 翻译徽章 */
+.translation-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    margin-left: 8px;
+}
+
+.translation-badge.success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.translation-badge.failed {
+    background-color: var(--error-color);
+    color: white;
+}
+
+/* 翻译统计 */
+.translation-stats {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--accent-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* 解释内容 */
+.explanation-content {
+    animation: slideDown 0.3s;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+.explanation-content p {
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.model-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #f0f0f0;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* 对话内容 */
+.dialogues-content {
+    animation: slideDown 0.3s;
+}
+
+.dialogue-item {
+    background-color: #f9f9f9;
+    border-left: 4px solid var(--accent-color);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+.dialogue-item:last-child {
+    margin-bottom: 0;
+}
+
+.dialogue-question {
+    font-weight: 600;
+    color: var(--border-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.dialogue-answer {
+    color: var(--text-primary);
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.dialogue-meta {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+/* 综合回答 */
+.answer-box {
+    background: linear-gradient(135deg, rgba(139, 90, 43, 0.05), rgba(210, 180, 140, 0.05));
+    border-width: 3px;
+}
+
+.answer-content {
+    line-height: 1.9;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+/* 页脚 */
+.page-footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 40px;
+    border-top: 1px solid var(--accent-color);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .query-section,
+    .section-box {
+        padding: 20px;
+    }
+
+    .book-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .example-questions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .example-btn {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+/* 加载动画 */
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--paper-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-color);
+}

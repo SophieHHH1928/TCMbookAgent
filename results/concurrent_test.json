@@ -1,0 +1,134 @@
+{
+  "concurrent_1": {
+    "num_users": 1,
+    "total_queries": 1,
+    "success_count": 0,
+    "failed_count": 1,
+    "success_rate": 0.0,
+    "total_time": 60.01,
+    "avg_time": 60.0,
+    "max_time": 60,
+    "min_time": 60,
+    "throughput": 0.02,
+    "results": [
+      {
+        "query": "四君子汤的组成",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 0
+      }
+    ]
+  },
+  "concurrent_3": {
+    "num_users": 3,
+    "total_queries": 3,
+    "success_count": 2,
+    "failed_count": 1,
+    "success_rate": 0.6666666666666666,
+    "total_time": 60.01,
+    "avg_time": 47.56,
+    "max_time": 60,
+    "min_time": 41.12,
+    "throughput": 0.05,
+    "results": [
+      {
+        "query": "四君子汤的组成",
+        "success": true,
+        "status_code": 200,
+        "time": 41.12,
+        "intent": "formula",
+        "answer_length": 3398,
+        "error": null,
+        "user_id": 0
+      },
+      {
+        "query": "什么是阴阳",
+        "success": true,
+        "status_code": 200,
+        "time": 41.57,
+        "intent": "theory",
+        "answer_length": 4120,
+        "error": null,
+        "user_id": 1
+      },
+      {
+        "query": "脉浮是什么意思",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 2
+      }
+    ]
+  },
+  "concurrent_5": {
+    "num_users": 5,
+    "total_queries": 5,
+    "success_count": 0,
+    "failed_count": 5,
+    "success_rate": 0.0,
+    "total_time": 60.02,
+    "avg_time": 60.0,
+    "max_time": 60,
+    "min_time": 60,
+    "throughput": 0.08,
+    "results": [
+      {
+        "query": "脉浮是什么意思",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 2
+      },
+      {
+        "query": "什么是阴阳",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 1
+      },
+      {
+        "query": "太阳中风的症状",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 3
+      },
+      {
+        "query": "桂枝汤治什么病",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 4
+      },
+      {
+        "query": "四君子汤的组成",
+        "success": false,
+        "status_code": null,
+        "time": 60,
+        "intent": null,
+        "answer_length": 0,
+        "error": "Timeout",
+        "user_id": 0
+      }
+    ]
+  }
+}

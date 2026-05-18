@@ -1,0 +1,152 @@
+version: '3.8'
+
+services:
+  # Redis 缓存服务
+  redis:
+    image: redis:7-alpine
+    container_name: tcm-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - tcm-network
+
+  # BianCang LLM 服务（通过 SWIFT 部署）
+  biancang-llm:
+    image: nvidia/cuda:12.1.0-runtime-ubuntu22.04
+    container_name: tcm-biancang-llm
+    ports:
+      - "8090:8090"
+    volumes:
+      - /Users/hxy/.cache/modelscope/hub/models/QLUNLP/BianCang-Qwen2___5-7B-Instruct:/models/biancang:ro
+      - ./models:/root/.cache/modelscope
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - MODEL_PATH=/models/biancang
+    command: >
+      bash -c "
+      apt-get update &&
+      apt-get install -y python3 python3-pip git &&
+      pip3 install ms-swift[llm] torch transformers accelerate \
+        -i https://mirrors.aliyun.com/pypi/simple/ \
+        --trusted-host mirrors.aliyun.com \
+        --timeout 120 \
+        --retries 5 &&
+      swift deploy --model_type qwen2_5-7b-instruct --model_id_or_path /models/biancang --port 8090 --host 0.0.0.0
+      "
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/v1/models"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    networks:
+      - tcm-network
+
+  # RAG 服务
+  rag-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.rag
+    container_name: tcm-rag-service
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./services:/app/services
+      - ./data:/app/data:ro
+      - ./storage:/app/storage
+      - ./models:/app/models
+      - ./scripts:/app/scripts
+      - ./ChineseMedicalBook:/app/ChineseMedicalBook
+    environment:
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    command: uvicorn services.rag.app:app --host 0.0.0.0 --port 8001
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      - redis
+    networks:
+      - tcm-network
+
+  # 主 Agent 服务
+  tcm-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: tcm-agent
+    ports:
+      - "8086:8000"
+    volumes:
+      - ./services:/app/services
+      - ./frontend:/app/frontend
+      - ./.env:/app/.env:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - RAG_SERVICE_URL=http://rag-service:8001
+      - BIANCANG_API_BASE=http://biancang-llm:8090/v1
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    env_file:
+      - .env
+    command: uvicorn services.agent.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      - redis
+      - rag-service
+      - biancang-llm
+    networks:
+      - tcm-network
+
+  # 索引构建服务（一次性任务）
+  index-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.rag
+    container_name: tcm-index-builder
+    volumes:
+      - ./services:/app/services
+      - ./data:/app/data:ro
+      - ./storage:/app/storage
+      - ./models:/app/models
+      - ./scripts:/app/scripts
+      - ./ChineseMedicalBook:/app/ChineseMedicalBook
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python3 /app/scripts/build_index.py
+    depends_on:
+      - redis
+    networks:
+      - tcm-network
+
+volumes:
+  redis-data:
+    driver: local
+
+networks:
+  tcm-network:
+    driver: bridge

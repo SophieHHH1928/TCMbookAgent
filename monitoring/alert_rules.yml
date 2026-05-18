@@ -1,0 +1,62 @@
+groups:
+  - name: tcm-alerts
+    rules:
+      # 服务宕机告警
+      - alert: TCMServiceDown
+        expr: up{job=~"tcm-agent|tcm-rag"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "TCM 服务宕机"
+          description: "{{ $labels.job }} 服务已宕机超过1分钟"
+
+      # 高错误率告警
+      - alert: TCMHighErrorRate
+        expr: rate(tcm_http_requests_total{status_code!~"2.."}[5m]) / rate(tcm_http_requests_total[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TCM 错误率过高"
+          description: "错误率超过10%，当前值: {{ $value }}"
+
+      # 高延迟告警
+      - alert: TCMHighLatency
+        expr: histogram_quantile(0.95, rate(tcm_http_request_duration_seconds_bucket[5m])) > 5
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TCM 请求延迟过高"
+          description: "P95延迟超过5秒，当前值: {{ $value }}s"
+
+      # RAG检索延迟告警
+      - alert: TCMRAGSlow
+        expr: histogram_quantile(0.95, rate(tcm_rag_retrieve_duration_seconds_bucket[5m])) > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "RAG 检索过慢"
+          description: "RAG检索P95延迟超过2秒，当前值: {{ $value }}s"
+
+      # 高CPU使用率
+      - alert: TCMCpuHigh
+        expr: tcm_system_cpu_percent > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TCM CPU使用率过高"
+          description: "CPU使用率超过80%，当前值: {{ $value }}%"
+
+      # 高内存使用率
+      - alert: TCMMemoryHigh
+        expr: (tcm_system_memory_mb / 1024 / 1024) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "TCM 内存使用率过高"
+          description: "内存使用率超过85%"

@@ -1,0 +1,486 @@
+[
+  {
+    "id": 1,
+    "query": "太阳中风，发热汗出",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "桂枝汤",
+      "太阳",
+      "中风",
+      "发热"
+    ],
+    "intent": "theory",
+    "category": "伤寒"
+  },
+  {
+    "id": 2,
+    "query": "四君子汤的组成和功效",
+    "expected_books": [
+      "景岳全书",
+      "证治准绳·杂病"
+    ],
+    "expected_keywords": [
+      "人参",
+      "白术",
+      "茯苓",
+      "甘草",
+      "补气"
+    ],
+    "intent": "formula",
+    "category": "方剂"
+  },
+  {
+    "id": 3,
+    "query": "六味地黄丸主治什么病",
+    "expected_books": [
+      "景岳全书"
+    ],
+    "expected_keywords": [
+      "地黄",
+      "补肾",
+      "阴虚",
+      "六味"
+    ],
+    "intent": "formula",
+    "category": "方剂"
+  },
+  {
+    "id": 4,
+    "query": "肺咳的病因和症状",
+    "expected_books": [
+      "黄帝内经素问"
+    ],
+    "expected_keywords": [
+      "肺",
+      "咳",
+      "皮毛",
+      "寒热"
+    ],
+    "intent": "symptom",
+    "category": "脏腑辨证"
+  },
+  {
+    "id": 5,
+    "query": "针灸治疗头痛取什么穴位",
+    "expected_books": [
+      "针灸大成"
+    ],
+    "expected_keywords": [
+      "头",
+      "穴",
+      "针",
+      "百会",
+      "风池"
+    ],
+    "intent": "theory",
+    "category": "针灸"
+  },
+  {
+    "id": 6,
+    "query": "阳明病胃家实",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "阳明",
+      "胃家实",
+      "承气",
+      "燥屎"
+    ],
+    "intent": "theory",
+    "category": "伤寒"
+  },
+  {
+    "id": 7,
+    "query": "少阳病口苦咽干目眩",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "少阳",
+      "小柴胡汤",
+      "口苦",
+      "咽干"
+    ],
+    "intent": "theory",
+    "category": "伤寒"
+  },
+  {
+    "id": 8,
+    "query": "脾虚泄泻如何治疗",
+    "expected_books": [
+      "景岳全书",
+      "证治准绳·杂病"
+    ],
+    "expected_keywords": [
+      "脾",
+      "泄泻",
+      "参苓白术",
+      "健脾"
+    ],
+    "intent": "diagnosis",
+    "category": "脏腑辨证"
+  },
+  {
+    "id": 9,
+    "query": "阴阳的相互关系",
+    "expected_books": [
+      "黄帝内经素问"
+    ],
+    "expected_keywords": [
+      "阴阳",
+      "互根",
+      "对立",
+      "消长"
+    ],
+    "intent": "theory",
+    "category": "基础理论"
+  },
+  {
+    "id": 10,
+    "query": "五脏与五行的对应关系",
+    "expected_books": [
+      "黄帝内经素问",
+      "类经"
+    ],
+    "expected_keywords": [
+      "肝木",
+      "心火",
+      "脾土",
+      "肺金",
+      "肾水"
+    ],
+    "intent": "theory",
+    "category": "基础理论"
+  },
+  {
+    "id": 11,
+    "query": "麻黄汤的组成和主治",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "麻黄",
+      "桂枝",
+      "杏仁",
+      "甘草",
+      "太阳伤寒"
+    ],
+    "intent": "formula",
+    "category": "方剂"
+  },
+  {
+    "id": 12,
+    "query": "经络的走向和流注",
+    "expected_books": [
+      "黄帝内经灵枢集注"
+    ],
+    "expected_keywords": [
+      "经络",
+      "流注",
+      "手",
+      "足",
+      "经脉"
+    ],
+    "intent": "theory",
+    "category": "经络"
+  },
+  {
+    "id": 13,
+    "query": "中风半身不遂的针灸治疗",
+    "expected_books": [
+      "针灸大成"
+    ],
+    "expected_keywords": [
+      "中风",
+      "半身",
+      "穴",
+      "针灸"
+    ],
+    "intent": "diagnosis",
+    "category": "针灸"
+  },
+  {
+    "id": 14,
+    "query": "气血不足的表现",
+    "expected_books": [
+      "黄帝内经素问",
+      "景岳全书"
+    ],
+    "expected_keywords": [
+      "气",
+      "血",
+      "虚",
+      "乏力",
+      "面色"
+    ],
+    "intent": "symptom",
+    "category": "气血辨证"
+  },
+  {
+    "id": 15,
+    "query": "真武汤的适用证",
+    "expected_books": [
+      "伤寒论",
+      "景岳全书"
+    ],
+    "intent": "formula",
+    "category": "方剂",
+    "expected_keywords": [
+      "真武汤",
+      "附子",
+      "白术",
+      "茯苓",
+      "阳虚水泛"
+    ]
+  },
+  {
+    "id": 16,
+    "query": "望诊中舌诊的要点",
+    "expected_books": [
+      "证治准绳·杂病",
+      "景岳全书",
+      "黄帝内经素问"
+    ],
+    "expected_keywords": [
+      "舌",
+      "苔",
+      "望",
+      "色"
+    ],
+    "intent": "theory",
+    "category": "诊断"
+  },
+  {
+    "id": 17,
+    "query": "卫气营血辨证",
+    "expected_books": [
+      "伤寒论",
+      "证治准绳·杂病"
+    ],
+    "expected_keywords": [
+      "卫",
+      "气",
+      "营",
+      "血",
+      "辨证"
+    ],
+    "intent": "theory",
+    "category": "辨证"
+  },
+  {
+    "id": 18,
+    "query": "肾阳虚与肾阴虚的区别",
+    "expected_books": [
+      "景岳全书",
+      "类经"
+    ],
+    "expected_keywords": [
+      "肾阳",
+      "肾阴",
+      "命门",
+      "虚寒",
+      "虚热"
+    ],
+    "intent": "diagnosis",
+    "category": "脏腑辨证"
+  },
+  {
+    "id": 19,
+    "query": "太阴病腹满而吐",
+    "expected_books": [
+      "伤寒论",
+      "景岳全书"
+    ],
+    "expected_keywords": [
+      "太阴",
+      "腹满",
+      "吐",
+      "理中",
+      "脾"
+    ],
+    "intent": "theory",
+    "category": "伤寒"
+  },
+  {
+    "id": 20,
+    "query": "脉诊中浮脉主什么病",
+    "expected_books": [
+      "黄帝内经素问",
+      "景岳全书"
+    ],
+    "expected_keywords": [
+      "浮脉",
+      "表证",
+      "脉",
+      "举之有余"
+    ],
+    "intent": "theory",
+    "category": "诊断"
+  },
+  {
+    "id": 21,
+    "query": "小柴胡汤的条文",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "小柴胡",
+      "柴胡",
+      "黄芩",
+      "半夏",
+      "少阳"
+    ],
+    "intent": "formula",
+    "category": "方剂"
+  },
+  {
+    "id": 22,
+    "query": "肝郁气滞如何调理",
+    "expected_books": [
+      "景岳全书",
+      "证治准绳·杂病"
+    ],
+    "expected_keywords": [
+      "肝",
+      "郁",
+      "气滞",
+      "疏肝",
+      "逍遥"
+    ],
+    "intent": "diagnosis",
+    "category": "脏腑辨证"
+  },
+  {
+    "id": 23,
+    "query": "五行相生相克",
+    "expected_books": [
+      "黄帝内经素问",
+      "类经"
+    ],
+    "expected_keywords": [
+      "相生",
+      "相克",
+      "木生火",
+      "水克火",
+      "五行"
+    ],
+    "intent": "theory",
+    "category": "基础理论"
+  },
+  {
+    "id": 24,
+    "query": "当归四逆汤主治手足厥寒",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "当归",
+      "四逆",
+      "桂枝",
+      "手足厥寒",
+      "细辛"
+    ],
+    "intent": "formula",
+    "category": "方剂"
+  },
+  {
+    "id": 25,
+    "query": "足三里穴的定位和功效",
+    "expected_books": [
+      "针灸大成"
+    ],
+    "expected_keywords": [
+      "足三里",
+      "穴",
+      "膝",
+      "胃",
+      "强壮"
+    ],
+    "intent": "theory",
+    "category": "针灸"
+  },
+  {
+    "id": 26,
+    "query": "湿邪致病的特征",
+    "expected_books": [
+      "黄帝内经素问",
+      "景岳全书"
+    ],
+    "expected_keywords": [
+      "湿",
+      "重浊",
+      "黏滞",
+      "脾"
+    ],
+    "intent": "theory",
+    "category": "病因"
+  },
+  {
+    "id": 27,
+    "query": "白虎汤主治壮热大汗",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "白虎汤",
+      "石膏",
+      "知母",
+      "壮热",
+      "大汗"
+    ],
+    "intent": "formula",
+    "category": "方剂"
+  },
+  {
+    "id": 28,
+    "query": "十二经脉的名称",
+    "expected_books": [
+      "黄帝内经灵枢集注",
+      "针灸大成"
+    ],
+    "expected_keywords": [
+      "手太阴",
+      "足阳明",
+      "经",
+      "十二"
+    ],
+    "intent": "theory",
+    "category": "经络"
+  },
+  {
+    "id": 29,
+    "query": "风寒感冒与风热感冒的鉴别",
+    "expected_books": [
+      "景岳全书",
+      "证治准绳·杂病",
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "风寒",
+      "风热",
+      "感冒",
+      "辛温",
+      "辛凉"
+    ],
+    "intent": "diagnosis",
+    "category": "辨证"
+  },
+  {
+    "id": 30,
+    "query": "厥阴病消渴气上撞心",
+    "expected_books": [
+      "伤寒论"
+    ],
+    "expected_keywords": [
+      "厥阴",
+      "消渴",
+      "气上撞心",
+      "乌梅丸"
+    ],
+    "intent": "theory",
+    "category": "伤寒"
+  }
+]

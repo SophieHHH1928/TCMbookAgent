@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医古籍智能解读系统</title>
+    <!-- 引入字体图标 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入国风字体（思源宋体） -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-noto-serif-sc/1.0.0/noto-serif-sc.min.css" rel="stylesheet">
+    <!-- 引入 Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- 引入 Axios -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/axios/1.6.0/axios.min.js"></script>
+
+    <link rel="stylesheet" href="/static/css/tcm_style_improved.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1 class="title">中医古籍智能解读系统</h1>
+            <p class="subtitle">基于 AI 的古籍检索与智能问答</p>
+            <div class="status-badge" :class="healthStatus ? 'online' : 'offline'">
+                <i class="fas" :class="healthStatus ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
+                {{ healthStatus ? '系统正常' : '系统离线' }}
+            </div>
+        </header>
+
+        <!-- 主容器 -->
+        <div class="main-container">
+            <!-- 查询区域 -->
+            <section class="query-section">
+                <div class="input-group">
+                    <textarea
+                        v-model="queryData.question"
+                        placeholder="请输入您的问题，例如：四君子汤治什么病？"
+                        rows="3"
+                        @keydown.ctrl.enter="submitQuery"
+                        :disabled="loading"
+                    ></textarea>
+                    <button
+                        class="submit-btn"
+                        @click="submitQuery"
+                        :disabled="loading || !queryData.question.trim()"
+                    >
+                        <i class="fas" :class="loading ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+                        {{ loading ? '查询中...' : '提交查询' }}
+                    </button>
+                </div>
+
+                <!-- 示例问题 -->
+                <div class="example-questions">
+                    <span class="label">示例问题：</span>
+                    <button
+                        v-for="(example, index) in exampleQuestions.slice(0, 5)"
+                        :key="index"
+                        class="example-btn"
+                        @click="queryData.question = example"
+                    >
+                        {{ example }}
+                    </button>
+                </div>
+            </section>
+
+            <!-- 结果区域 -->
+            <section class="result-section" v-if="result || error">
+                <!-- 错误提示 -->
+                <div class="error-box" v-if="error">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>{{ error }}</span>
+                </div>
+
+                <!-- 成功结果 -->
+                <div class="result-container" v-if="result">
+                    <!-- 意图识别 -->
+                    <div class="info-badge" v-if="result.intent">
+                        <i class="fas fa-tag"></i>
+                        意图：{{ intentLabels[result.intent] || result.intent }}
+                    </div>
+
+                    <!-- 警告信息 -->
+                    <div class="warning-box" v-if="result.warning">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {{ result.warning }}
+                    </div>
+
+                    <!-- 古籍记载 -->
+                    <div class="section-box" v-if="result.translations && result.translations.length > 0">
+                        <h3 class="section-title">
+                            <i class="fas fa-book-open"></i>
+                            古籍记载
+                        </h3>
+
+                        <div
+                            v-for="(trans, index) in result.translations"
+                            :key="index"
+                            class="book-item"
+                        >
+                            <div class="book-header">
+                                <span class="book-name">《{{ trans.book_name }}》</span>
+                                <span class="book-meta" v-if="trans.dynasty">
+                                    {{ trans.dynasty }}
+                                    <span v-if="trans.chapter">· {{ trans.chapter }}</span>
+                                </span>
+                            </div>
+
+                            <div class="text-content">
+                                <div class="original-text">
+                                    <label>原文：</label>
+                                    <p>{{ trans.original }}</p>
+                                </div>
+
+                                <div class="translated-text">
+                                    <label>
+                                        译文：
+                                        <span class="translation-badge" :class="trans.translation_success ? 'success' : 'failed'">
+                                            <i class="fas" :class="trans.translation_success ? 'fa-check' : 'fa-times'"></i>
+                                            {{ trans.translation_model || '未知' }}
+                                        </span>
+                                    </label>
+                                    <p>{{ trans.translated }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 翻译统计 -->
+                        <div class="translation-stats" v-if="result.translation_stats">
+                            <small>
+                                翻译统计：成功 {{ result.translation_stats.success }}/{{ result.translation_stats.total }} 条
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- 机理解释 -->
+                    <div class="section-box" v-if="result.explanation">
+                        <h3 class="section-title clickable" @click="explanationExpanded = !explanationExpanded">
+                            <i class="fas fa-lightbulb"></i>
+                            机理解释
+                            <i class="fas" :class="explanationExpanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                        </h3>
+
+                        <div class="explanation-content" v-show="explanationExpanded">
+                            <p>{{ result.explanation }}</p>
+                            <div class="model-badge" v-if="result.explanation_model">
+                                <i class="fas fa-robot"></i>
+                                解释模型：{{ result.explanation_model }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 相似问题参考 -->
+                    <div class="section-box" v-if="result.similar_dialogues && result.similar_dialogues.length > 0">
+                        <h3 class="section-title clickable" @click="dialoguesExpanded = !dialoguesExpanded">
+                            <i class="fas fa-comments"></i>
+                            相似问题参考
+                            <i class="fas" :class="dialoguesExpanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                        </h3>
+
+                        <div class="dialogues-content" v-show="dialoguesExpanded">
+                            <div
+                                v-for="(dialogue, index) in result.similar_dialogues"
+                                :key="index"
+                                class="dialogue-item"
+                            >
+                                <div class="dialogue-question">
+                                    <i class="fas fa-question-circle"></i>
+                                    {{ dialogue.query }}
+                                </div>
+                                <div class="dialogue-answer">
+                                    <i class="fas fa-comment-dots"></i>
+                                    {{ dialogue.response.substring(0, 200) }}
+                                    <span v-if="dialogue.response.length > 200">...</span>
+                                </div>
+                                <div class="dialogue-meta">
+                                    <small>来源：{{ dialogue.source }} · 相似度：{{ (dialogue.score * 100).toFixed(1) }}%</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 综合回答 -->
+                    <div class="section-box answer-box">
+                        <h3 class="section-title">
+                            <i class="fas fa-comment-medical"></i>
+                            综合回答
+                        </h3>
+                        <div class="answer-content">
+                            {{ result.answer }}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="page-footer">
+            <p>中医古籍智能解读系统 · 仅供学习参考，不作为医疗诊断依据</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/tcm_app_improved.js"></script>
+</body>
+</html>

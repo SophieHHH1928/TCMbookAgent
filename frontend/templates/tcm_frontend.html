@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中医古籍智能解读系统</title>
+  <!-- 引入字体图标 -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入国风字体（思源宋体-古风版） -->
+  <link href="https://cdn.bootcdn.net/ajax/libs/font-noto-serif-sc/1.0.0/noto-serif-sc.min.css" rel="stylesheet">
+  <style>
+    /* 全局样式重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Serif SC', serif;
+      background-color: #f5efe3; /* 仿古宣纸底色 */
+      background-image: url("https://picsum.photos/id/307/1920/1080"); /* 古籍纹理背景 */
+      background-blend-mode: overlay;
+      background-size: cover;
+      background-attachment: fixed;
+      color: #5c3a21; /* 深棕色文字 */
+      overflow-x: hidden;
+    }
+
+    /* 登录页面样式 */
+    .login-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(92, 58, 33, 0.8), rgba(92, 58, 33, 0.9)), url("https://picsum.photos/id/1060/1920/1080");
+      background-size: cover;
+    }
+
+    .login-card {
+      width: 420px;
+      padding: 40px 30px;
+      background-color: #f9f3e8;
+      border: 2px solid #8b5a2b;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .login-card h1 {
+      font-size: 28px;
+      color: #8b5a2b;
+      margin-bottom: 30px;
+      border-bottom: 1px solid #d2b48c;
+      padding-bottom: 15px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #5c3a21;
+      font-size: 16px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #d2b48c;
+      border-radius: 4px;
+      background-color: #fff8e7;
+      color: #5c3a21;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #8b5a2b;
+      box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.2);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #8b5a2b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 18px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .login-btn:hover {
+      background-color: #6d4521;
+    }
+
+    .error-tip {
+      color: #d9534f;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    /* 主界面样式 - 隐藏初始状态 */
+    .main-container {
+      display: none;
+      width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      min-height: 100vh;
+    }
+
+    /* 头部样式 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #8b5a2b;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: #8b5a2b;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-info span {
+      font-size: 16px;
+      color: #5c3a21;
+    }
+
+    .logout-btn {
+      padding: 8px 15px;
+      background-color: #8b5a2b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.3s;
+    }
+
+    .logout-btn:hover {
+      background-color: #6d4521;
+    }
+
+    /* 主体内容布局 */
+    .content {
+      display: flex;
+      gap: 30px;
+    }
+
+    /* 左侧侧边栏 */
+    .sidebar {
+      width: 260px;
+      background-color: #f9f3e8;
+      border: 1px solid #d2b48c;
+      border-radius: 8px;
+      padding: 20px;
+      height: calc(100vh - 180px);
+      position: sticky;
+      top: 20px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .menu-item {
+      margin-bottom: 15px;
+    }
+
+    .menu-item a {
+      display: block;
+      padding: 12px 15px;
+      color: #5c3a21;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s;
+      font-size: 18px;
+      border-left: 3px solid transparent;
+    }
+
+    .menu-item a.active {
+      background-color: #8b5a2b;
+      color: #fff;
+      border-left-color: #5c3a21;
+    }
+
+    .menu-item a:hover:not(.active) {
+      background-color: #f0e6d2;
+      border-left-color: #8b5a2b;
+    }
+
+    /* 右侧内容区 */
+    .main-content {
+      flex: 1;
+      background-color: #f9f3e8;
+      border: 1px solid #d2b48c;
+      border-radius: 8px;
+      padding: 25px;
+      min-height: calc(100vh - 180px);
+    }
+
+    /* 标签页样式 */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* 通用模块样式 */
+    .module-title {
+      font-size: 22px;
+      color: #8b5a2b;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #d2b48c;
+    }
+
+    /* 历史对话模块 */
+    .history-list {
+      list-style: none;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      padding: 15px;
+      border-bottom: 1px solid #e6d7b9;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      background-color: #fff8e7;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .history-time {
+      font-size: 14px;
+      color: #8b6b43;
+      margin-bottom: 8px;
+    }
+
+    .history-content {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* 症状咨询模块 */
+    .symptom-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #5c3a21;
+      font-size: 16px;
+    }
+
+    .form-group textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #d2b48c;
+      border-radius: 4px;
+      background-color: #fff8e7;
+      color: #5c3a21;
+      font-size: 16px;
+      font-family: inherit;
+      min-height: 200px;
+      resize: vertical;
+    }
+
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #8b5a2b;
+      box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.2);
+    }
+
+    .submit-btn {
+      align-self: flex-end;
+      padding: 12px 25px;
+      background-color: #8b5a2b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #6d4521;
+    }
+
+    /* 生成报告模块 */
+    .report-list {
+      list-style: none;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .report-item {
+      padding: 20px;
+      border: 1px solid #d2b48c;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background-color: #fff8e7;
+    }
+
+    .report-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-title {
+      font-size: 18px;
+      color: #8b5a2b;
+      margin-bottom: 10px;
+    }
+
+    .report-content {
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .report-action {
+      display: flex;
+      gap: 10px;
+    }
+
+    .report-btn {
+      padding: 8px 15px;
+      background-color: #f0e6d2;
+      color: #5c3a21;
+      border: 1px solid #d2b48c;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+
+    .report-btn:hover {
+      background-color: #8b5a2b;
+      color: #fff;
+      border-color: #8b5a2b;
+    }
+
+    /* 滚动条样式优化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f0e6d2;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #8b5a2b;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6d4521;
+    }
+  </style>
+</head>
+<body>
+  <!-- 登录页面 -->
+  <div class="login-container" id="loginContainer">
+    <div class="login-card">
+      <h1>中医古籍智能解读系统</h1>
+      <div class="error-tip" id="errorTip">用户名或密码错误，请重试！</div>
+      <div class="input-group">
+        <label for="username">用户名</label>
+        <input type="text" id="username" placeholder="请输入用户名">
+      </div>
+      <div class="input-group">
+        <label for="password">密码</label>
+        <input type="password" id="password" placeholder="请输入密码">
+      </div>
+      <button class="login-btn" id="loginBtn">登录</button>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div class="main-container" id="mainContainer">
+    <!-- 头部 -->
+    <div class="header">
+      <h1>中医古籍智能解读系统</h1>
+      <div class="user-info">
+        <span>当前登录：admin</span>
+        <button class="logout-btn" id="logoutBtn">退出登录</button>
+      </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="content">
+      <!-- 左侧侧边栏 -->
+      <div class="sidebar">
+        <ul class="sidebar-menu">
+          <li class="menu-item">
+            <a href="#history" class="menu-link active" data-tab="historyTab">历史对话</a>
+          </li>
+          <li class="menu-item">
+            <a href="#symptom" class="menu-link" data-tab="symptomTab">症状咨询</a>
+          </li>
+          <li class="menu-item">
+            <a href="#report" class="menu-link" data-tab="reportTab">生成报告</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 右侧内容区 -->
+      <div class="main-content">
+        <!-- 历史对话标签页 -->
+        <div class="tab-content active" id="historyTab">
+          <h2 class="module-title">历史对话记录</h2>
+          <div style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+            <button class="submit-btn" id="loadHistoryBtn">加载历史记录</button>
+          </div>
+          <div id="historyStats" style="margin-bottom: 20px; display: none;">
+            <div style="background-color: #fff8e7; padding: 15px; border-radius: 4px; border: 1px solid #d2b48c;">
+              <h4 style="color: #8b5a2b; margin-bottom: 10px;">历史统计</h4>
+              <div id="statsContent"></div>
+            </div>
+          </div>
+          <ul class="history-list" id="historyList">
+            <li class="history-item">
+              <div class="history-time">2024-05-20 09:30:25</div>
+              <div class="history-content">
+                <strong>用户：</strong>请问脾胃虚弱的古籍解读有哪些？<br>
+                <strong>系统：</strong>《黄帝内经》中记载“脾主运化，胃主受纳”，脾胃虚弱多因饮食不节、劳逸失度所致，《脾胃论》提出“百病皆由脾胃衰而生也”，治宜健脾益气，方用四君子汤加减。
+              </div>
+            </li>
+            <li class="history-item">
+              <div class="history-time">2024-05-18 15:45:10</div>
+              <div class="history-content">
+                <strong>用户：</strong>古籍中关于失眠的论述有哪些？<br>
+                <strong>系统：</strong>《素问·逆调论》曰“胃不和则卧不安”，《景岳全书》将失眠分为虚、实两类，虚者多因心脾两虚、阴虚火旺，实者多为肝郁化火、痰热内扰，需辨证施治。
+              </div>
+            </li>
+            <li class="history-item">
+              <div class="history-time">2024-05-15 11:20:38</div>
+              <div class="history-content">
+                <strong>用户：</strong>请解读《伤寒论》中的麻黄汤证。<br>
+                <strong>系统：</strong>麻黄汤出自《伤寒论·辨太阳病脉证并治》，主治太阳伤寒证，症见恶寒发热、无汗而喘、脉浮紧，由麻黄、桂枝、杏仁、炙甘草组成，具发汗解表、宣肺平喘之功，为辛温解表之代表方。
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 症状咨询标签页 -->
+        <div class="tab-content" id="symptomTab">
+          <h2 class="module-title">症状咨询</h2>
+          <form class="symptom-form" id="symptomForm">
+            <div class="form-group">
+              <label for="symptomDesc">请详细描述症状（如：症状表现、持续时间、伴随症状等）：</label>
+              <textarea id="symptomDesc" placeholder="例：近一周出现乏力、食欲不振，饭后腹胀，大便溏稀，舌淡苔白，脉缓弱..." required></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px;">
+              <button type="button" class="submit-btn" id="getExamplesBtn">获取示例</button>
+              <button type="submit" class="submit-btn">开始分析</button>
+            </div>
+          </form>
+          <!-- 分析结果区域 -->
+          <div id="analysisResult" style="margin-top: 30px; display: none;">
+            <h3 class="module-title">分析结果</h3>
+            <div id="resultContent" style="background-color: #fff8e7; padding: 20px; border-radius: 4px; border: 1px solid #d2b48c;"></div>
+          </div>
+          <!-- 示例查询区域 -->
+          <div id="examplesContainer" style="margin-top: 30px; display: none;">
+            <h3 class="module-title">示例查询</h3>
+            <div id="examplesList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;"></div>
+          </div>
+        </div>
+
+        <!-- 生成报告标签页 -->
+        <div class="tab-content" id="reportTab">
+          <h2 class="module-title">智能解读报告</h2>
+          <div style="margin-bottom: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+            <button class="submit-btn" id="generateReportBtn"><i class="fas fa-file-alt"></i> 生成报告</button>
+            <button class="submit-btn" id="downloadReportBtn"><i class="fas fa-download"></i> 下载报告</button>
+          </div>
+          <ul class="report-list">
+            <li class="report-item">
+              <div class="report-title">脾胃虚弱 古籍解读报告</div>
+              <div class="report-content">
+                <p><strong>1. 古籍溯源：</strong></p>
+                <p>《黄帝内经·灵枢》：“脾者，仓廪之官，五味出焉。” 脾胃为后天之本，气血生化之源，脾胃虚弱则气血不足，脏腑失养。</p>
+                <p>《脾胃论·脾胃盛衰论》：“脾胃俱虚，则不能食而瘦，或少食而肥，虽肥而四肢不举，盖脾实而邪气盛也。”</p>
+                <p><strong>2. 辨证要点：</strong>神疲乏力、食欲不振、脘腹胀满、大便溏薄、舌淡苔白、脉缓弱。</p>
+                <p><strong>3. 古籍方药参考：</strong>四君子汤（《太平惠民和剂局方》）、参苓白术散（《太平惠民和剂局方》）。</p>
+              </div>
+              <div class="report-action">
+                <button class="report-btn"><i class="fas fa-download"></i> 下载报告</button>
+                <button class="report-btn"><i class="fas fa-print"></i> 打印报告</button>
+              </div>
+            </li>
+            <li class="report-item">
+              <div class="report-title">失眠（心脾两虚型） 古籍解读报告</div>
+              <div class="report-content">
+                <p><strong>1. 古籍溯源：</strong></p>
+                <p>《景岳全书·不寐》：“劳倦思虑太过者，必致血液耗亡，神魂无主，所以不眠。”</p>
+                <p>《金匮要略·血痹虚劳病脉证并治》：“虚劳虚烦不得眠，酸枣仁汤主之。”</p>
+                <p><strong>2. 辨证要点：</strong>多梦易醒、心悸健忘、神疲食少、头晕目眩、舌淡苔薄、脉细无力。</p>
+                <p><strong>3. 古籍方药参考：</strong>归脾汤（《济生方》）、酸枣仁汤（《金匮要略》）。</p>
+              </div>
+              <div class="report-action">
+                <button class="report-btn"><i class="fas fa-download"></i> 下载报告</button>
+                <button class="report-btn"><i class="fas fa-print"></i> 打印报告</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 登录逻辑
+    const loginBtn = document.getElementById('loginBtn');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorTip = document.getElementById('errorTip');
+    const loginContainer = document.getElementById('loginContainer');
+    const mainContainer = document.getElementById('mainContainer');
+
+    loginBtn.addEventListener('click', () => {
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (username === 'admin' && password === 'admin') {
+        // 登录成功，显示主界面
+        loginContainer.style.display = 'none';
+        mainContainer.style.display = 'block';
+      } else {
+        // 登录失败，显示错误提示
+        errorTip.style.display = 'block';
+        setTimeout(() => {
+          errorTip.style.display = 'none';
+        }, 3000);
+      }
+    });
+
+    // 退出登录逻辑
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+      // 清空输入框
+      usernameInput.value = '';
+      passwordInput.value = '';
+      // 显示登录页，隐藏主界面
+      mainContainer.style.display = 'none';
+      loginContainer.style.display = 'flex';
+      // 重置标签页状态
+      resetTabs();
+    });
+
+    // 标签页切换逻辑
+    const menuLinks = document.querySelectorAll('.menu-link');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    menuLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // 移除所有激活状态
+        menuLinks.forEach(link => link.classList.remove('active'));
+        tabContents.forEach(tab => tab.classList.remove('active'));
+        // 添加当前激活状态
+        link.classList.add('active');
+        const targetTab = document.getElementById(link.dataset.tab);
+        targetTab.classList.add('active');
+      });
+    });
+
+    // 重置标签页状态
+    function resetTabs() {
+      menuLinks.forEach((link, index) => {
+        if (index === 0) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      tabContents.forEach((tab, index) => {
+        if (index === 0) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+    }
+
+    // 症状咨询表单提交逻辑
+    const symptomForm = document.getElementById('symptomForm');
+    const analysisResult = document.getElementById('analysisResult');
+    const resultContent = document.getElementById('resultContent');
+    const examplesContainer = document.getElementById('examplesContainer');
+    const examplesList = document.getElementById('examplesList');
+    const getExamplesBtn = document.getElementById('getExamplesBtn');
+
+    symptomForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const symptomDesc = document.getElementById('symptomDesc').value.trim();
+      if (symptomDesc) {
+        // 显示加载状态
+        resultContent.innerHTML = '<p style="text-align: center; color: #8b5a2b;">正在分析，请稍候...</p>';
+        analysisResult.style.display = 'block';
+        examplesContainer.style.display = 'none';
+
+        try {
+          // 发送请求到后端API
+          const response = await fetch('/query', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              user_id: 'frontend_user',
+              question: symptomDesc,
+              max_results: 5
+            })
+          });
+
+          const data = await response.json();
+          if (data.success && data.data) {
+            // 显示分析结果
+            resultContent.innerHTML = generateAnalysisResultHTML(data.data);
+          } else {
+            resultContent.innerHTML = `<p style="color: #d9534f;">分析失败：${data.error || '未知错误'}</p>`;
+          }
+        } catch (error) {
+          console.error('分析请求失败:', error);
+          resultContent.innerHTML = `<p style="color: #d9534f;">网络错误，请检查连接后重试</p>`;
+        }
+      }
+    });
+
+    // 获取示例查询功能
+    getExamplesBtn.addEventListener('click', async () => {
+      examplesList.innerHTML = '<p style="text-align: center; color: #8b5a2b;">正在加载示例...</p>';
+      examplesContainer.style.display = 'block';
+      analysisResult.style.display = 'none';
+
+      try {
+        const response = await fetch('/examples');
+        const data = await response.json();
+        
+        if (data.examples && Array.isArray(data.examples)) {
+          examplesList.innerHTML = '';
+          data.examples.forEach((example, index) => {
+            const exampleCard = document.createElement('div');
+            exampleCard.style.cssText = `
+              background-color: #fff8e7;
+              border: 1px solid #d2b48c;
+              border-radius: 8px;
+              padding: 15px;
+              cursor: pointer;
+              transition: all 0.3s;
+            `;
+            exampleCard.innerHTML = `
+              <h4 style="color: #8b5a2b; margin-bottom: 5px;">${index + 1}. ${example.question}</h4>
+              <p style="color: #5c3a21; font-size: 14px;">${example.description}</p>
+            `;
+            exampleCard.addEventListener('click', () => {
+              document.getElementById('symptomDesc').value = example.question;
+            });
+            examplesList.appendChild(exampleCard);
+          });
+        }
+      } catch (error) {
+        console.error('获取示例失败:', error);
+        examplesList.innerHTML = `<p style="color: #d9534f;">获取示例失败，请重试</p>`;
+      }
+    });
+
+    // 加载历史记录功能
+    const loadHistoryBtn = document.getElementById('loadHistoryBtn');
+    const historyStats = document.getElementById('historyStats');
+    const statsContent = document.getElementById('statsContent');
+    const historyList = document.getElementById('historyList');
+
+    loadHistoryBtn.addEventListener('click', async () => {
+      // 显示加载状态
+      historyList.innerHTML = '<li class="history-item"><div style="text-align: center; color: #8b5a2b;">正在加载历史记录...</div></li>';
+      historyStats.style.display = 'none';
+
+      try {
+        const response = await fetch('/history/frontend_user');
+        const data = await response.json();
+        
+        if (data.success && data.data) {
+          const historyData = data.data;
+          
+          // 显示历史统计
+          if (historyData.total_queries) {
+            let statsHTML = `
+              <p><strong>总查询次数：</strong>${historyData.total_queries}</p>
+              <p><strong>首次查询：</strong>${new Date(historyData.first_query_time).toLocaleString()}</p>
+              <p><strong>最近查询：</strong>${new Date(historyData.last_query_time).toLocaleString()}</p>
+            `;
+            
+            if (historyData.intent_distribution) {
+              statsHTML += '<p><strong>查询类型分布：</strong></p><ul style="margin-left: 20px;">';
+              for (const [intent, count] of Object.entries(historyData.intent_distribution)) {
+                statsHTML += `<li>${intent}：${count}次</li>`;
+              }
+              statsHTML += '</ul>';
+            }
+            
+            statsContent.innerHTML = statsHTML;
+            historyStats.style.display = 'block';
+          }
+          
+          // 显示历史查询列表
+          if (historyData.recent_queries && historyData.recent_queries.length > 0) {
+            historyList.innerHTML = '';
+            historyData.recent_queries.forEach((question, index) => {
+              const historyItem = document.createElement('li');
+              historyItem.className = 'history-item';
+              historyItem.innerHTML = `
+                <div class="history-time">${new Date().toLocaleString()}</div>
+                <div class="history-content">
+                  <strong>用户：</strong>${question}<br>
+                  <strong>系统：</strong>（点击查看详细结果）
+                </div>
+              `;
+              // 添加点击事件，将问题填充到症状描述框
+              historyItem.addEventListener('click', () => {
+                document.getElementById('symptomDesc').value = question;
+                // 切换到症状咨询标签页
+                document.querySelector('[data-tab="symptomTab"]').click();
+              });
+              historyList.appendChild(historyItem);
+            });
+          } else {
+            historyList.innerHTML = '<li class="history-item"><div style="text-align: center;">暂无历史记录</div></li>';
+          }
+        } else {
+          historyList.innerHTML = `<li class="history-item"><div style="text-align: center; color: #d9534f;">加载失败：${data.error || '未知错误'}</div></li>`;
+        }
+      } catch (error) {
+        console.error('加载历史记录失败:', error);
+        historyList.innerHTML = '<li class="history-item"><div style="text-align: center; color: #d9534f;">网络错误，请检查连接后重试</div></li>';
+      }
+    });
+
+    // 生成报告功能
+    const generateReportBtn = document.getElementById('generateReportBtn');
+    const downloadReportBtn = document.getElementById('downloadReportBtn');
+    const reportList = document.querySelector('.report-list');
+
+    generateReportBtn.addEventListener('click', () => {
+      // 显示生成报告的提示
+      const generatingMessage = document.createElement('div');
+      generatingMessage.className = 'report-item';
+      generatingMessage.innerHTML = `
+        <div style="text-align: center; padding: 30px; color: #8b5a2b;">
+          <i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 10px;"></i>
+          <p>正在生成报告，请稍候...</p>
+        </div>
+      `;
+      reportList.insertBefore(generatingMessage, reportList.firstChild);
+
+      // 模拟生成报告的过程
+      setTimeout(() => {
+        generatingMessage.remove();
+        // 这里可以添加实际的生成报告逻辑，目前作为占位符
+        alert('报告生成功能正在开发中，敬请期待！');
+      }, 1500);
+    });
+
+    // 下载报告功能
+    downloadReportBtn.addEventListener('click', () => {
+      // 检查是否有报告可以下载
+      const reportItems = reportList.querySelectorAll('.report-item');
+      if (reportItems.length === 0) {
+        alert('暂无报告可供下载');
+        return;
+      }
+      
+      // 这里可以添加实际的下载逻辑，目前作为占位符
+      alert('报告下载功能正在开发中，敬请期待！');
+    });
+
+    // 为每个报告项的下载按钮添加点击事件
+    document.querySelectorAll('.report-item .report-btn .fa-download').forEach(btn => {
+      btn.parentElement.addEventListener('click', (e) => {
+        e.stopPropagation(); // 防止触发整个报告项的点击事件
+        alert('报告下载功能正在开发中，敬请期待！');
+      });
+    });
+
+    // 生成分析结果的HTML
+    function generateAnalysisResultHTML(data) {
+      let html = `
+        <div style="margin-bottom: 20px;">
+          <h4 style="color: #8b5a2b; margin-bottom: 10px;">查询内容：</h4>
+          <p>${data.user_question}</p>
+        </div>
+      `;
+
+      // 意图分析
+      if (data.intent_analysis) {
+        html += `
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: #8b5a2b; margin-bottom: 10px;">意图分析：</h4>
+            <ul style="list-style-type: disc; margin-left: 20px;">
+              <li>意图类型：${data.intent_analysis.intent_type}</li>
+              <li>置信度：${(data.intent_analysis.confidence * 100).toFixed(1)}%</li>
+              <li>关键词：${data.intent_analysis.keywords.join(', ')}</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      // 搜索结果
+      if (data.search_results && data.search_results.results.length > 0) {
+        html += `
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: #8b5a2b; margin-bottom: 10px;">古籍原文：</h4>
+        `;
+        data.search_results.results.forEach((result, index) => {
+          html += `
+            <div style="margin-bottom: 15px; padding-left: 10px; border-left: 3px solid #8b5a2b;">
+              <p style="font-weight: bold;">来源 ${index + 1}：${result.source || '未知古籍'}</p>
+              <p>${result.content}</p>
+              <p style="font-size: 12px; color: #8b6b43;">相似度：${(result.similarity * 100).toFixed(1)}%</p>
+            </div>
+          `;
+        });
+        html += '</div>';
+      }
+
+      // 解读结果
+      if (data.interpretation) {
+        html += `
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: #8b5a2b; margin-bottom: 10px;">解读结果：</h4>
+            <p>${data.interpretation.final_explanation || '暂无详细解读'}</p>
+            ${data.interpretation.key_insights && data.interpretation.key_insights.length > 0 ? 
+              `<h5 style="color: #8b5a2b; margin-top: 10px; margin-bottom: 5px;">关键见解：</h5>
+              <ul style="list-style-type: disc; margin-left: 20px;">
+                ${data.interpretation.key_insights.map(insight => `<li>${insight}</li>`).join('')}
+              </ul>` : ''}
+          </div>
+        `;
+      }
+
+      // 医案融合
+      if (data.case_integration) {
+        html += `
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: #8b5a2b; margin-bottom: 10px;">医案融合：</h4>
+            <p>${data.case_integration.fusion_analysis || '暂无医案融合'}</p>
+          </div>
+        `;
+      }
+
+      // 学习建议
+      if (data.learning_graph && data.learning_graph.next_steps) {
+        html += `
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: #8b5a2b; margin-bottom: 10px;">学习建议：</h4>
+            <ul style="list-style-type: decimal; margin-left: 20px;">
+              ${data.learning_graph.next_steps.map(step => `<li>${step}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+  </script>
+</body>
+</html>

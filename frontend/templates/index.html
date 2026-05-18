@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医古籍智能解读系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">📚</span>
+                    中医古籍智能解读系统
+                </h1>
+                <p class="subtitle">TCM Ancient Text Interpreter</p>
+            </div>
+        </header>
+
+        <!-- 主要内容区 -->
+        <main class="main-content">
+            <!-- 左侧：输入区 -->
+            <div class="input-section">
+                <div class="card">
+                    <h2 class="section-title">提问区</h2>
+
+                    <!-- 快速示例 -->
+                    <div class="examples">
+                        <p class="examples-label">快速示例：</p>
+                        <div class="example-buttons">
+                            <button class="example-btn" onclick="setQuery('四君子汤治什么病？')">
+                                四君子汤治什么病？
+                            </button>
+                            <button class="example-btn" onclick="setQuery('舌苔厚腻是什么意思？')">
+                                舌苔厚腻是什么意思？
+                            </button>
+                            <button class="example-btn" onclick="setQuery('什么是脾主运化？')">
+                                什么是脾主运化？
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 输入框 -->
+                    <div class="input-group">
+                        <div class="textarea-wrapper">
+                            <textarea
+                                id="queryInput"
+                                class="query-input"
+                                placeholder="请输入您的问题，例如：四君子汤治什么病？"
+                                rows="4"
+                                maxlength="500"
+                                oninput="updateCharCount()"
+                            ></textarea>
+                            <div class="char-count" id="charCount">0/500</div>
+                        </div>
+                        <button id="submitBtn" class="submit-btn" onclick="submitQuery()">
+                            <span class="btn-text">提交问题</span>
+                            <span class="btn-icon">🔍</span>
+                        </button>
+                    </div>
+
+                    <!-- 提示信息 -->
+                    <div class="tips">
+                        <p class="tips-title">💡 使用提示：</p>
+                        <ul class="tips-list">
+                            <li>支持查询方剂、症状、理论等中医知识</li>
+                            <li>所有回答均基于古籍文献，可溯源</li>
+                            <li>本系统不提供诊疗服务，仅供学习参考</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 系统状态 -->
+                <div class="card status-card">
+                    <h3 class="section-title">系统状态</h3>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">服务状态</span>
+                            <span id="serviceStatus" class="status-value loading">检查中...</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">古籍数量</span>
+                            <span id="bookCount" class="status-value">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">文档块数</span>
+                            <span id="chunkCount" class="status-value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：结果区 -->
+            <div class="result-section">
+                <div class="card result-card">
+                    <h2 class="section-title">解答结果</h2>
+
+                    <!-- 加载状态 -->
+                    <div id="loadingState" class="loading-state" style="display: none;">
+                        <div class="spinner"></div>
+                        <p class="loading-text">正在查询古籍，请稍候...</p>
+                        <p class="loading-steps" id="loadingSteps">意图识别中...</p>
+                    </div>
+
+                    <!-- 结果显示 -->
+                    <div id="resultContent" class="result-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">📖</div>
+                            <p class="empty-text">请在左侧输入您的问题</p>
+                            <p class="empty-subtext">系统将从 500+ 中医古籍中为您检索答案</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 历史记录 -->
+                <div class="card history-card">
+                    <h3 class="section-title">
+                        查询历史
+                        <button class="clear-history-btn" onclick="clearHistory()">清空</button>
+                    </h3>
+                    <div id="historyList" class="history-list">
+                        <p class="empty-text-small">暂无查询记录</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>⚠️ 本系统仅供学习参考，不提供医疗诊断服务。如有健康问题，请咨询执业医师。</p>
+            <p class="footer-info">Powered by LangGraph + LlamaIndex | © 2026 TCM Ancient Text Interpreter</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

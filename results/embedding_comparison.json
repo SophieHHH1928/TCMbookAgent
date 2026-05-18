@@ -1,0 +1,16 @@
+{
+  "qwen_count": 4202,
+  "bge_count": 2048,
+  "qwen_dim": 1024,
+  "bge_dim": 1024,
+  "qwen_norm_mean": 1.0000000037500312,
+  "qwen_norm_std": 4.63242527951302e-08,
+  "bge_norm_mean": 1.0000000242375888,
+  "bge_norm_std": 2.864685429838678e-08,
+  "qwen_sim_mean": 0.7031488137456114,
+  "qwen_sim_std": 0.054336914652396796,
+  "bge_sim_mean": 0.7206864318631725,
+  "bge_sim_std": 0.05045429802207277,
+  "overlap_count": 2048,
+  "overlap_rate": 100.0
+}

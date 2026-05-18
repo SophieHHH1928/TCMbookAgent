@@ -1,0 +1,37 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  # Agent 服务日志
+  - job_name: tcm-agent-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: tcm-agent
+          __path__: /var/log/tcm/agent.log
+
+  # RAG 服务日志
+  - job_name: tcm-rag-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: tcm-rag
+          __path__: /var/log/tcm/rag.log
+
+  # 系统日志
+  - job_name: tcm-system-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: tcm-system
+          __path__: /var/log/tcm/*.log

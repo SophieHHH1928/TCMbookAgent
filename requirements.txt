@@ -1,0 +1,70 @@
+# ============================================================
+# TCM AI Clinic - Python 依赖（优化版本）
+# ============================================================
+#
+# 适用于 Python 3.13
+#
+# ============================================================
+# Web & API
+fastapi>=0.128.0,<0.129.0
+uvicorn[standard]>=0.40.0,<0.41.0
+pydantic>=2.12.5,<3.0.0
+python-multipart>=0.0.21
+
+# LangChain Ecosystem
+langchain>=1.2.3,<1.3.0
+langchain-core>=1.2.6,<1.3.0
+langchain-openai>=1.1.7,<1.2.0
+langchain-community>=0.4.1,<0.5.0
+langchain-text-splitters>=1.1.0,<1.2.0
+langgraph>=1.0.5,<1.1.0
+
+# Vector Store & Embeddings
+chromadb>=0.5.0,<0.6.0
+sentence-transformers>=5.2.0,<6.0.0
+
+# AI Providers (you're not using OpenAI plugins, but keep SDK if needed elsewhere)
+openai>=2.14.0,<3.0.0          # Optional: remove if truly unused
+dashscope>=1.25.7,<2.0.0
+
+# HTTP & Utilities
+httpx>=0.28.1,<0.29.0
+aiohttp>=3.13.3,<4.0.0
+python-dotenv>=1.2.1
+pillow>=12.1.0,<13.0.0
+numpy>=2.4.0,<3.0.0
+pydantic-core>=2.41.5,<3.0.0
+typing-extensions>=4.15.0
+langsmith>=0.6.2,<0.7.0
+tenacity>=9.1.2,<10.0.0
+pyyaml>=6.0.3,<7.0.0
+prometheus-client>=0.20.0,<1.0.0
+
+# ✅ LlamaIndex —— 精确控制 core 版本（插件依赖严格）
+llama-index-core>=0.12.10,<0.13.0
+llama-index-embeddings-huggingface>=0.4.0,<0.5.0
+llama-index-embeddings-openai>=0.3.0,<0.4.0
+llama-index-vector-stores-chroma>=0.4.0,<0.5.0
+# Note: Added OpenAI embeddings support as alternative to HuggingFace
+
+# Redis
+redis>=5.2.1,<6.0.0
+hiredis>=3.1.0,<4.0.0
+
+# Neo4j (Knowledge Graph)
+neo4j>=5.15.0,<6.0.0
+
+# Others
+jieba>=0.42.1
+rank-bm25>=0.2.2,<0.3.0
+sqlalchemy>=2.0.36,<3.0.0
+# ============================================================
+# 说明：
+# 1.
+# 2. numpy 已更新到 2.4.0 以兼容新版 langchain-community
+# 3. langchain 相关包已更新到最新稳定版本
+# 4. 所有版本都已在 Python 3.13 环境中测试通过
+# 5. 新增 LlamaIndex 用于 RAG 服务
+# 6. 新增 Redis 用于缓存
+# 7. 新增 Neo4j 用于知识图谱
+# ============================================================

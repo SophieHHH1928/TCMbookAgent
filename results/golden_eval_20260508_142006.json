@@ -1,0 +1,1463 @@
+{
+  "timestamp": "2026-05-08T14:20:06.023854",
+  "config": {
+    "rag_url": "http://localhost:8001",
+    "top_k": 5,
+    "num_test_cases": 30,
+    "embedding_model": "text-embedding-v3",
+    "embedding_dim": 1024
+  },
+  "summary": {
+    "avg_book_hit_rate": 0.806,
+    "avg_keyword_coverage": 0.67,
+    "top1_hit_rate": 0.7,
+    "top3_hit_rate": 0.9,
+    "avg_similarity_score": 0.5538,
+    "avg_latency_sec": 0.345
+  },
+  "by_category": {
+    "伤寒": {
+      "count": 5,
+      "avg_book_hit_rate": 0.8,
+      "avg_keyword_coverage": 0.91,
+      "top1_hit_rate": 0.4,
+      "top3_hit_rate": 0.8
+    },
+    "方剂": {
+      "count": 7,
+      "avg_book_hit_rate": 0.929,
+      "avg_keyword_coverage": 0.764,
+      "top1_hit_rate": 0.714,
+      "top3_hit_rate": 1.0
+    },
+    "脏腑辨证": {
+      "count": 4,
+      "avg_book_hit_rate": 0.875,
+      "avg_keyword_coverage": 0.787,
+      "top1_hit_rate": 1.0,
+      "top3_hit_rate": 1.0
+    },
+    "针灸": {
+      "count": 3,
+      "avg_book_hit_rate": 1.0,
+      "avg_keyword_coverage": 0.867,
+      "top1_hit_rate": 1.0,
+      "top3_hit_rate": 1.0
+    },
+    "基础理论": {
+      "count": 3,
+      "avg_book_hit_rate": 1.0,
+      "avg_keyword_coverage": 0.15,
+      "top1_hit_rate": 1.0,
+      "top3_hit_rate": 1.0
+    },
+    "经络": {
+      "count": 2,
+      "avg_book_hit_rate": 0.75,
+      "avg_keyword_coverage": 0.9,
+      "top1_hit_rate": 0.5,
+      "top3_hit_rate": 0.5
+    },
+    "气血辨证": {
+      "count": 1,
+      "avg_book_hit_rate": 0.5,
+      "avg_keyword_coverage": 0.4,
+      "top1_hit_rate": 1.0,
+      "top3_hit_rate": 1.0
+    },
+    "诊断": {
+      "count": 2,
+      "avg_book_hit_rate": 0.416,
+      "avg_keyword_coverage": 0.25,
+      "top1_hit_rate": 0.5,
+      "top3_hit_rate": 0.5
+    },
+    "辨证": {
+      "count": 2,
+      "avg_book_hit_rate": 0.416,
+      "avg_keyword_coverage": 0.4,
+      "top1_hit_rate": 0.5,
+      "top3_hit_rate": 1.0
+    },
+    "病因": {
+      "count": 1,
+      "avg_book_hit_rate": 0.5,
+      "avg_keyword_coverage": 0.5,
+      "top1_hit_rate": 0.0,
+      "top3_hit_rate": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": 1,
+      "query": "太阳中风，发热汗出",
+      "category": "伤寒",
+      "intent": "theory",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "桂枝汤",
+        "太阳",
+        "中风",
+        "发热"
+      ],
+      "elapsed_sec": 0.298,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒悬解",
+        "伤寒论"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "太阳",
+        "桂枝汤",
+        "发热",
+        "中风"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.5639,
+      "max_score": 0.5878,
+      "min_score": 0.5558,
+      "num_results": 5
+    },
+    {
+      "id": 2,
+      "query": "四君子汤的组成和功效",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "景岳全书",
+        "证治准绳·杂病"
+      ],
+      "expected_keywords": [
+        "人参",
+        "白术",
+        "茯苓",
+        "甘草",
+        "补气"
+      ],
+      "elapsed_sec": 0.249,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.6,
+      "top1_hit": false,
+      "top3_hit": true,
+      "found_books": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "found_keywords": [
+        "人参",
+        "甘草",
+        "白术"
+      ],
+      "missed_keywords": [
+        "茯苓",
+        "补气"
+      ],
+      "avg_score": 0.5216,
+      "max_score": 0.5439,
+      "min_score": 0.502,
+      "num_results": 5
+    },
+    {
+      "id": 3,
+      "query": "六味地黄丸主治什么病",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "景岳全书"
+      ],
+      "expected_keywords": [
+        "地黄",
+        "补肾",
+        "阴虚",
+        "六味"
+      ],
+      "elapsed_sec": 0.274,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.75,
+      "top1_hit": false,
+      "top3_hit": true,
+      "found_books": [
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "景岳全书"
+      ],
+      "found_keywords": [
+        "六味",
+        "阴虚",
+        "地黄"
+      ],
+      "missed_keywords": [
+        "补肾"
+      ],
+      "avg_score": 0.5547,
+      "max_score": 0.5848,
+      "min_score": 0.5414,
+      "num_results": 5
+    },
+    {
+      "id": 4,
+      "query": "肺咳的病因和症状",
+      "category": "脏腑辨证",
+      "intent": "symptom",
+      "expected_books": [
+        "黄帝内经素问"
+      ],
+      "expected_keywords": [
+        "肺",
+        "咳",
+        "皮毛",
+        "寒热"
+      ],
+      "elapsed_sec": 0.406,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.75,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "医经原旨",
+        "黄帝内经素问集注"
+      ],
+      "found_books_raw": [
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "肺",
+        "皮毛",
+        "咳"
+      ],
+      "missed_keywords": [
+        "寒热"
+      ],
+      "avg_score": 0.5369,
+      "max_score": 0.5412,
+      "min_score": 0.535,
+      "num_results": 5
+    },
+    {
+      "id": 5,
+      "query": "针灸治疗头痛取什么穴位",
+      "category": "针灸",
+      "intent": "theory",
+      "expected_books": [
+        "针灸大成"
+      ],
+      "expected_keywords": [
+        "头",
+        "穴",
+        "针",
+        "百会",
+        "风池"
+      ],
+      "elapsed_sec": 0.404,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "针灸大成"
+      ],
+      "found_books_raw": [
+        "针灸大成"
+      ],
+      "expected_books_expanded": [
+        "针灸大成"
+      ],
+      "found_keywords": [
+        "百会",
+        "头",
+        "风池",
+        "穴",
+        "针"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.5784,
+      "max_score": 0.5844,
+      "min_score": 0.5704,
+      "num_results": 5
+    },
+    {
+      "id": 6,
+      "query": "阳明病胃家实",
+      "category": "伤寒",
+      "intent": "theory",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "阳明",
+        "胃家实",
+        "承气",
+        "燥屎"
+      ],
+      "elapsed_sec": 0.287,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒悬解"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "燥屎",
+        "胃家实",
+        "承气",
+        "阳明"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.5633,
+      "max_score": 0.6233,
+      "min_score": 0.5394,
+      "num_results": 5
+    },
+    {
+      "id": 7,
+      "query": "少阳病口苦咽干目眩",
+      "category": "伤寒",
+      "intent": "theory",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "少阳",
+        "小柴胡汤",
+        "口苦",
+        "咽干"
+      ],
+      "elapsed_sec": 0.347,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": false,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒悬解",
+        "伤寒论"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "小柴胡汤",
+        "口苦",
+        "咽干",
+        "少阳"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.5702,
+      "max_score": 0.6241,
+      "min_score": 0.5207,
+      "num_results": 5
+    },
+    {
+      "id": 8,
+      "query": "脾虚泄泻如何治疗",
+      "category": "脏腑辨证",
+      "intent": "diagnosis",
+      "expected_books": [
+        "景岳全书",
+        "证治准绳·杂病"
+      ],
+      "expected_keywords": [
+        "脾",
+        "泄泻",
+        "参苓白术",
+        "健脾"
+      ],
+      "elapsed_sec": 0.581,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "found_keywords": [
+        "健脾",
+        "泄泻",
+        "脾",
+        "参苓白术"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.6269,
+      "max_score": 0.6656,
+      "min_score": 0.609,
+      "num_results": 5
+    },
+    {
+      "id": 9,
+      "query": "阴阳的相互关系",
+      "category": "基础理论",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经素问"
+      ],
+      "expected_keywords": [
+        "阴阳",
+        "互根",
+        "对立",
+        "消长"
+      ],
+      "elapsed_sec": 0.253,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.25,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "类经",
+        "黄帝内经太素",
+        "黄帝内经素问集注"
+      ],
+      "found_books_raw": [
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "阴阳"
+      ],
+      "missed_keywords": [
+        "互根",
+        "对立",
+        "消长"
+      ],
+      "avg_score": 0.5405,
+      "max_score": 0.5453,
+      "min_score": 0.5377,
+      "num_results": 5
+    },
+    {
+      "id": 10,
+      "query": "五脏与五行的对应关系",
+      "category": "基础理论",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经素问",
+        "类经"
+      ],
+      "expected_keywords": [
+        "肝木",
+        "心火",
+        "脾土",
+        "肺金",
+        "肾水"
+      ],
+      "elapsed_sec": 0.388,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "黄帝内经太素",
+        "黄帝内经素问集注"
+      ],
+      "found_books_raw": [
+        "类经",
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经灵枢集注",
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [],
+      "missed_keywords": [
+        "肝木",
+        "心火",
+        "脾土",
+        "肺金",
+        "肾水"
+      ],
+      "avg_score": 0.5702,
+      "max_score": 0.5863,
+      "min_score": 0.5497,
+      "num_results": 5
+    },
+    {
+      "id": 11,
+      "query": "麻黄汤的组成和主治",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "麻黄",
+        "桂枝",
+        "杏仁",
+        "甘草",
+        "太阳伤寒"
+      ],
+      "elapsed_sec": 0.382,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.8,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒论类方",
+        "伤寒悬解"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "甘草",
+        "杏仁",
+        "麻黄",
+        "桂枝"
+      ],
+      "missed_keywords": [
+        "太阳伤寒"
+      ],
+      "avg_score": 0.5842,
+      "max_score": 0.6188,
+      "min_score": 0.5607,
+      "num_results": 5
+    },
+    {
+      "id": 12,
+      "query": "经络的走向和流注",
+      "category": "经络",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经灵枢集注"
+      ],
+      "expected_keywords": [
+        "经络",
+        "流注",
+        "手",
+        "足",
+        "经脉"
+      ],
+      "elapsed_sec": 0.361,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.8,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "医经原旨",
+        "类经",
+        "黄帝内经灵枢集注"
+      ],
+      "found_books_raw": [
+        "黄帝内经灵枢集注"
+      ],
+      "expected_books_expanded": [
+        "医经原旨",
+        "类经",
+        "黄帝内经灵枢集注",
+        "黄帝内经太素"
+      ],
+      "found_keywords": [
+        "手",
+        "经脉",
+        "足",
+        "经络"
+      ],
+      "missed_keywords": [
+        "流注"
+      ],
+      "avg_score": 0.5545,
+      "max_score": 0.565,
+      "min_score": 0.5477,
+      "num_results": 5
+    },
+    {
+      "id": 13,
+      "query": "中风半身不遂的针灸治疗",
+      "category": "针灸",
+      "intent": "diagnosis",
+      "expected_books": [
+        "针灸大成"
+      ],
+      "expected_keywords": [
+        "中风",
+        "半身",
+        "穴",
+        "针灸"
+      ],
+      "elapsed_sec": 0.238,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "针灸大成"
+      ],
+      "found_books_raw": [
+        "针灸大成"
+      ],
+      "expected_books_expanded": [
+        "针灸大成"
+      ],
+      "found_keywords": [
+        "针灸",
+        "穴",
+        "半身",
+        "中风"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.598,
+      "max_score": 0.62,
+      "min_score": 0.575,
+      "num_results": 5
+    },
+    {
+      "id": 14,
+      "query": "气血不足的表现",
+      "category": "气血辨证",
+      "intent": "symptom",
+      "expected_books": [
+        "黄帝内经素问",
+        "景岳全书"
+      ],
+      "expected_keywords": [
+        "气",
+        "血",
+        "虚",
+        "乏力",
+        "面色"
+      ],
+      "elapsed_sec": 0.284,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 0.4,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "医经原旨",
+        "类经"
+      ],
+      "found_books_raw": [
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "景岳全书",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "血",
+        "气"
+      ],
+      "missed_keywords": [
+        "虚",
+        "乏力",
+        "面色"
+      ],
+      "avg_score": 0.5208,
+      "max_score": 0.5292,
+      "min_score": 0.5157,
+      "num_results": 5
+    },
+    {
+      "id": 15,
+      "query": "真武汤的适用证",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "伤寒论",
+        "景岳全书"
+      ],
+      "expected_keywords": [
+        "真武汤",
+        "附子",
+        "白术",
+        "茯苓",
+        "阳虚水泛"
+      ],
+      "elapsed_sec": 0.278,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 0.2,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解",
+        "景岳全书"
+      ],
+      "found_keywords": [
+        "附子"
+      ],
+      "missed_keywords": [
+        "真武汤",
+        "白术",
+        "茯苓",
+        "阳虚水泛"
+      ],
+      "avg_score": 0.4723,
+      "max_score": 0.475,
+      "min_score": 0.4705,
+      "num_results": 5
+    },
+    {
+      "id": 16,
+      "query": "望诊中舌诊的要点",
+      "category": "诊断",
+      "intent": "theory",
+      "expected_books": [
+        "证治准绳·杂病",
+        "景岳全书",
+        "黄帝内经素问"
+      ],
+      "expected_keywords": [
+        "舌",
+        "苔",
+        "望",
+        "色"
+      ],
+      "elapsed_sec": 0.405,
+      "book_hit_rate": 0.333,
+      "keyword_coverage": 0.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "黄帝内经太素"
+      ],
+      "found_books_raw": [
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "景岳全书",
+        "类经",
+        "证治准绳·杂病",
+        "医经原旨"
+      ],
+      "found_keywords": [],
+      "missed_keywords": [
+        "舌",
+        "苔",
+        "望",
+        "色"
+      ],
+      "avg_score": 0.511,
+      "max_score": 0.526,
+      "min_score": 0.5053,
+      "num_results": 5
+    },
+    {
+      "id": 17,
+      "query": "卫气营血辨证",
+      "category": "辨证",
+      "intent": "theory",
+      "expected_books": [
+        "伤寒论",
+        "证治准绳·杂病"
+      ],
+      "expected_keywords": [
+        "卫",
+        "气",
+        "营",
+        "血",
+        "辨证"
+      ],
+      "elapsed_sec": 0.316,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 0.6,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "证治准绳·杂病"
+      ],
+      "found_books_raw": [
+        "证治准绳·杂病"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "证治准绳·杂病",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "营",
+        "血",
+        "气"
+      ],
+      "missed_keywords": [
+        "卫",
+        "辨证"
+      ],
+      "avg_score": 0.5148,
+      "max_score": 0.5199,
+      "min_score": 0.512,
+      "num_results": 5
+    },
+    {
+      "id": 18,
+      "query": "肾阳虚与肾阴虚的区别",
+      "category": "脏腑辨证",
+      "intent": "diagnosis",
+      "expected_books": [
+        "景岳全书",
+        "类经"
+      ],
+      "expected_keywords": [
+        "肾阳",
+        "肾阴",
+        "命门",
+        "虚寒",
+        "虚热"
+      ],
+      "elapsed_sec": 0.35,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.6,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "医经原旨",
+        "类经",
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "类经",
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经灵枢集注",
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "景岳全书",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "命门",
+        "肾阴",
+        "虚寒"
+      ],
+      "missed_keywords": [
+        "肾阳",
+        "虚热"
+      ],
+      "avg_score": 0.5106,
+      "max_score": 0.5321,
+      "min_score": 0.5014,
+      "num_results": 5
+    },
+    {
+      "id": 19,
+      "query": "太阴病腹满而吐",
+      "category": "伤寒",
+      "intent": "theory",
+      "expected_books": [
+        "伤寒论",
+        "景岳全书"
+      ],
+      "expected_keywords": [
+        "太阴",
+        "腹满",
+        "吐",
+        "理中",
+        "脾"
+      ],
+      "elapsed_sec": 0.32,
+      "book_hit_rate": 0.0,
+      "keyword_coverage": 0.8,
+      "top1_hit": false,
+      "top3_hit": false,
+      "found_books": [],
+      "found_books_raw": [],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解",
+        "景岳全书"
+      ],
+      "found_keywords": [
+        "脾",
+        "腹满",
+        "太阴",
+        "吐"
+      ],
+      "missed_keywords": [
+        "理中"
+      ],
+      "avg_score": 0.5802,
+      "max_score": 0.5911,
+      "min_score": 0.5686,
+      "num_results": 5
+    },
+    {
+      "id": 20,
+      "query": "脉诊中浮脉主什么病",
+      "category": "诊断",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经素问",
+        "景岳全书"
+      ],
+      "expected_keywords": [
+        "浮脉",
+        "表证",
+        "脉",
+        "举之有余"
+      ],
+      "elapsed_sec": 0.441,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 0.5,
+      "top1_hit": false,
+      "top3_hit": false,
+      "found_books": [
+        "黄帝内经太素"
+      ],
+      "found_books_raw": [
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "景岳全书",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "浮脉",
+        "脉"
+      ],
+      "missed_keywords": [
+        "表证",
+        "举之有余"
+      ],
+      "avg_score": 0.5673,
+      "max_score": 0.5813,
+      "min_score": 0.556,
+      "num_results": 5
+    },
+    {
+      "id": 21,
+      "query": "小柴胡汤的条文",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "小柴胡",
+        "柴胡",
+        "黄芩",
+        "半夏",
+        "少阳"
+      ],
+      "elapsed_sec": 0.543,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒论类方",
+        "伤寒悬解"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "少阳",
+        "小柴胡",
+        "柴胡",
+        "半夏",
+        "黄芩"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.6294,
+      "max_score": 0.6466,
+      "min_score": 0.6096,
+      "num_results": 5
+    },
+    {
+      "id": 22,
+      "query": "肝郁气滞如何调理",
+      "category": "脏腑辨证",
+      "intent": "diagnosis",
+      "expected_books": [
+        "景岳全书",
+        "证治准绳·杂病"
+      ],
+      "expected_keywords": [
+        "肝",
+        "郁",
+        "气滞",
+        "疏肝",
+        "逍遥"
+      ],
+      "elapsed_sec": 0.259,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 0.8,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "证治准绳·杂病",
+        "景岳全书"
+      ],
+      "found_keywords": [
+        "气滞",
+        "肝",
+        "郁",
+        "逍遥"
+      ],
+      "missed_keywords": [
+        "疏肝"
+      ],
+      "avg_score": 0.5409,
+      "max_score": 0.5592,
+      "min_score": 0.5171,
+      "num_results": 5
+    },
+    {
+      "id": 23,
+      "query": "五行相生相克",
+      "category": "基础理论",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经素问",
+        "类经"
+      ],
+      "expected_keywords": [
+        "相生",
+        "相克",
+        "木生火",
+        "水克火",
+        "五行"
+      ],
+      "elapsed_sec": 0.279,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.2,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "类经",
+        "黄帝内经素问集注"
+      ],
+      "found_books_raw": [
+        "类经",
+        "黄帝内经素问"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经灵枢集注",
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "五行"
+      ],
+      "missed_keywords": [
+        "相生",
+        "相克",
+        "木生火",
+        "水克火"
+      ],
+      "avg_score": 0.5057,
+      "max_score": 0.5119,
+      "min_score": 0.4997,
+      "num_results": 5
+    },
+    {
+      "id": 24,
+      "query": "当归四逆汤主治手足厥寒",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "当归",
+        "四逆",
+        "桂枝",
+        "手足厥寒",
+        "细辛"
+      ],
+      "elapsed_sec": 0.237,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒论类方",
+        "伤寒论"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "手足厥寒",
+        "四逆",
+        "细辛",
+        "桂枝",
+        "当归"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.6195,
+      "max_score": 0.6405,
+      "min_score": 0.6053,
+      "num_results": 5
+    },
+    {
+      "id": 25,
+      "query": "足三里穴的定位和功效",
+      "category": "针灸",
+      "intent": "theory",
+      "expected_books": [
+        "针灸大成"
+      ],
+      "expected_keywords": [
+        "足三里",
+        "穴",
+        "膝",
+        "胃",
+        "强壮"
+      ],
+      "elapsed_sec": 0.394,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.6,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "针灸大成"
+      ],
+      "found_books_raw": [
+        "针灸大成"
+      ],
+      "expected_books_expanded": [
+        "针灸大成"
+      ],
+      "found_keywords": [
+        "胃",
+        "膝",
+        "穴"
+      ],
+      "missed_keywords": [
+        "足三里",
+        "强壮"
+      ],
+      "avg_score": 0.4871,
+      "max_score": 0.505,
+      "min_score": 0.4669,
+      "num_results": 5
+    },
+    {
+      "id": 26,
+      "query": "湿邪致病的特征",
+      "category": "病因",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经素问",
+        "景岳全书"
+      ],
+      "expected_keywords": [
+        "湿",
+        "重浊",
+        "黏滞",
+        "脾"
+      ],
+      "elapsed_sec": 0.271,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 0.5,
+      "top1_hit": false,
+      "top3_hit": true,
+      "found_books": [
+        "景岳全书"
+      ],
+      "found_books_raw": [
+        "景岳全书"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经素问集注",
+        "黄帝内经素问",
+        "黄帝内经太素",
+        "景岳全书",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "湿",
+        "脾"
+      ],
+      "missed_keywords": [
+        "重浊",
+        "黏滞"
+      ],
+      "avg_score": 0.5548,
+      "max_score": 0.5751,
+      "min_score": 0.542,
+      "num_results": 5
+    },
+    {
+      "id": 27,
+      "query": "白虎汤主治壮热大汗",
+      "category": "方剂",
+      "intent": "formula",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "白虎汤",
+        "石膏",
+        "知母",
+        "壮热",
+        "大汗"
+      ],
+      "elapsed_sec": 0.393,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 1.0,
+      "top1_hit": true,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒论类方"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "壮热",
+        "石膏",
+        "白虎汤",
+        "大汗",
+        "知母"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.5867,
+      "max_score": 0.6134,
+      "min_score": 0.5754,
+      "num_results": 5
+    },
+    {
+      "id": 28,
+      "query": "十二经脉的名称",
+      "category": "经络",
+      "intent": "theory",
+      "expected_books": [
+        "黄帝内经灵枢集注",
+        "针灸大成"
+      ],
+      "expected_keywords": [
+        "手太阴",
+        "足阳明",
+        "经",
+        "十二"
+      ],
+      "elapsed_sec": 0.401,
+      "book_hit_rate": 0.5,
+      "keyword_coverage": 1.0,
+      "top1_hit": false,
+      "top3_hit": false,
+      "found_books": [
+        "医经原旨"
+      ],
+      "found_books_raw": [
+        "黄帝内经灵枢集注"
+      ],
+      "expected_books_expanded": [
+        "黄帝内经灵枢集注",
+        "黄帝内经太素",
+        "针灸大成",
+        "类经",
+        "医经原旨"
+      ],
+      "found_keywords": [
+        "经",
+        "十二",
+        "足阳明",
+        "手太阴"
+      ],
+      "missed_keywords": [],
+      "avg_score": 0.5779,
+      "max_score": 0.589,
+      "min_score": 0.5692,
+      "num_results": 5
+    },
+    {
+      "id": 29,
+      "query": "风寒感冒与风热感冒的鉴别",
+      "category": "辨证",
+      "intent": "diagnosis",
+      "expected_books": [
+        "景岳全书",
+        "证治准绳·杂病",
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "风寒",
+        "风热",
+        "感冒",
+        "辛温",
+        "辛凉"
+      ],
+      "elapsed_sec": 0.306,
+      "book_hit_rate": 0.333,
+      "keyword_coverage": 0.2,
+      "top1_hit": false,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒论类方"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "景岳全书",
+        "伤寒论类方",
+        "伤寒论",
+        "证治准绳·杂病",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "风寒"
+      ],
+      "missed_keywords": [
+        "风热",
+        "感冒",
+        "辛温",
+        "辛凉"
+      ],
+      "avg_score": 0.5014,
+      "max_score": 0.5065,
+      "min_score": 0.4973,
+      "num_results": 5
+    },
+    {
+      "id": 30,
+      "query": "厥阴病消渴气上撞心",
+      "category": "伤寒",
+      "intent": "theory",
+      "expected_books": [
+        "伤寒论"
+      ],
+      "expected_keywords": [
+        "厥阴",
+        "消渴",
+        "气上撞心",
+        "乌梅丸"
+      ],
+      "elapsed_sec": 0.417,
+      "book_hit_rate": 1.0,
+      "keyword_coverage": 0.75,
+      "top1_hit": false,
+      "top3_hit": true,
+      "found_books": [
+        "伤寒论类方"
+      ],
+      "found_books_raw": [
+        "伤寒论"
+      ],
+      "expected_books_expanded": [
+        "伤寒论类方",
+        "伤寒论",
+        "伤寒悬解"
+      ],
+      "found_keywords": [
+        "厥阴",
+        "气上撞心",
+        "消渴"
+      ],
+      "missed_keywords": [
+        "乌梅丸"
+      ],
+      "avg_score": 0.5697,
+      "max_score": 0.6043,
+      "min_score": 0.5485,
+      "num_results": 5
+    }
+  ]
+}
